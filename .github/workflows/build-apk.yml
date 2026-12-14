@@ -36,14 +36,14 @@ jobs:
         run: |
           cp -r ${{ matrix.app }}/android_overrides/app/src/main/* ${{ matrix.app }}/android/app/src/main/
           python3 - <<'PY2'
-from pathlib import Path
-p = Path('${{ matrix.app }}/android/app/build.gradle')
-s = p.read_text()
-if 'ndkVersion = "27.0.12077973"' not in s:
-    s=s.replace('android {','android {\n    ndkVersion = "27.0.12077973"',1)
-    p.write_text(s)
-    print('patched ndk')
-PY2
+          from pathlib import Path
+          p = Path('${{ matrix.app }}/android/app/build.gradle')
+          s = p.read_text()
+          if 'ndkVersion = "27.0.12077973"' not in s:
+              s=s.replace('android {','android {\n    ndkVersion = "27.0.12077973"',1)
+              p.write_text(s)
+              print('patched ndk')
+          PY2
           grep -n "Homigo" ${{ matrix.app }}/android/app/src/main/AndroidManifest.xml | head -1
       - name: Flutter pub get
         working-directory: ${{ matrix.app }}
