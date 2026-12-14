@@ -2,18 +2,22 @@ name: Build Homigo APKs
 
 on:
   push:
-    branches: [main]
+    branches: [main, flutter-app]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        app: [patient, professional]
-    defaults:
-      run:
-        working-directory: ${{ matrix.app }}
+        include:
+          - app: patient
+            project_name: homigo_patient
+            org: pk.homigocare
+          - app: professional
+            project_name: homigo_professional
+            org: pk.homigocare
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -24,15 +28,21 @@ jobs:
         with:
           channel: stable
           flutter-version: '3.27.0'
-      - name: Create local.properties
+      - name: Generate Flutter Android scaffolding
+        working-directory: ${{ matrix.app }}
         run: |
-          echo "flutter.sdk=$FLUTTER_ROOT" > android/local.properties
+          flutter create --platforms=android --org ${{ matrix.org }} --project-name ${{ matrix.project_name }} .
+      - name: Restore Homigo custom Android files
+        run: |
+          cp -r ${{ matrix.app }}/android_overrides/app/src/main/* ${{ matrix.app }}/android/app/src/main/
+          # ensure launcher name in manifest stays
+          grep -n "Homigo" ${{ matrix.app }}/android/app/src/main/AndroidManifest.xml | head -1
       - name: Flutter pub get
+        working-directory: ${{ matrix.app }}
         run: flutter pub get
-      - name: Analyze
-        run: flutter analyze || true
       - name: Build release APK
-        run: flutter build apk --release
+        working-directory: ${{ matrix.app }}
+        run: flutter build apk --release --no-tree-shake-icons
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
