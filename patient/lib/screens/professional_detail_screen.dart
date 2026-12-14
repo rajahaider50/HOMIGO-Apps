@@ -21,7 +21,7 @@ class ProfessionalDetailScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Professional profile')),
       bottomNavigationBar: SafeArea(child: Padding(padding: const EdgeInsets.fromLTRB(20,8,20,16), child: PrimaryBtn(label: 'Book appointment', icon: Icons.calendar_month_rounded, onPressed: ()=>Navigator.of(context).push(MaterialPageRoute(builder: (_)=>BookingScreen(proId: proId, pro: data)))))),
       body: ListView(padding: const EdgeInsets.all(20), children: [
-        ClipRRect(borderRadius: BorderRadius.circular(28), child: Image.asset('../shared/assets/images/doctor-hero.jpg', height: 220, fit: BoxFit.cover)),
+        ClipRRect(borderRadius: BorderRadius.circular(28), child: Image.asset('assets/images/doctor-hero.jpg', height: 220, fit: BoxFit.cover)),
         const SizedBox(height: 16),
         Text(name, style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 6),

@@ -15,7 +15,7 @@ class DashboardScreen extends StatelessWidget {
         stream: session.profileStream(),
         builder: (context, snap) {
           final name = (snap.data?.data()?['fullName'] ?? 'Professional').toString();
-          return BrandHeader(title: 'Assalam-o-Alaikum, $name', subtitle: 'Manage bookings, availability, and your professional profile.', image: '../shared/assets/images/doctor-male.jpg');
+          return BrandHeader(title: 'Assalam-o-Alaikum, $name', subtitle: 'Manage bookings, availability, and your professional profile.', image: 'assets/images/doctor-male.jpg');
         },
       ),
       const SizedBox(height: 18),
@@ -52,7 +52,7 @@ class DashboardScreen extends StatelessWidget {
         builder: (context, snap) {
           final docs = [...(snap.data?.docs ?? [])];
           docs.sort((a,b)=>((b.data()['createdAt'] as Timestamp?)?.millisecondsSinceEpoch ?? 0).compareTo((a.data()['createdAt'] as Timestamp?)?.millisecondsSinceEpoch ?? 0));
-          if (docs.isEmpty) return const AppCard(child: EmptyState(title: 'No appointments yet', body: 'When patients book you, requests will appear here in real time.', image: '../shared/assets/images/home-visit.jpg'));
+          if (docs.isEmpty) return const AppCard(child: EmptyState(title: 'No appointments yet', body: 'When patients book you, requests will appear here in real time.', image: 'assets/images/home-visit.jpg'));
           return Column(children: docs.take(5).map((d) {
             final m = d.data();
             final status = (m['status'] ?? 'PENDING').toString();

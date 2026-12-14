@@ -43,7 +43,7 @@ class _PatientProfileSetupScreenState extends State<PatientProfileSetupScreen> {
 
   @override Widget build(BuildContext context){
     return Scaffold(appBar: AppBar(title: const Text('Your profile')), body: SafeArea(child: Form(key:_form, child: ListView(padding: const EdgeInsets.all(20), children:[
-      const BrandHeader(title:'Complete your profile', subtitle:'This helps professionals understand who needs care.', image:'../shared/assets/images/care-hero.jpg'),
+      const BrandHeader(title:'Complete your profile', subtitle:'This helps professionals understand who needs care.', image:'assets/images/care-hero.jpg'),
       const SizedBox(height:18),
       AppCard(child: Column(children:[
         TextFormField(controller:_name, decoration: fieldDeco('Full name', icon: Icons.person_rounded), validator:(v)=>v==null||v.trim().length<3?'Enter your full name':null),

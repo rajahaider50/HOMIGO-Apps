@@ -37,7 +37,7 @@ class ProAppointmentsScreen extends StatelessWidget {
         builder: (context, snap) {
           final docs = [...(snap.data?.docs ?? [])];
           docs.sort((a,b)=>((b.data()['createdAt'] as Timestamp?)?.millisecondsSinceEpoch ?? 0).compareTo((a.data()['createdAt'] as Timestamp?)?.millisecondsSinceEpoch ?? 0));
-          if (docs.isEmpty) return const AppCard(child: EmptyState(title: 'No bookings yet', body: 'Your real bookings will appear here.', image: '../shared/assets/images/nurse-care.jpg'));
+          if (docs.isEmpty) return const AppCard(child: EmptyState(title: 'No bookings yet', body: 'Your real bookings will appear here.', image: 'assets/images/nurse-care.jpg'));
           return Column(children: docs.map((d) {
             final m = d.data(); final status = (m['status'] ?? 'PENDING').toString();
             final color = status=='CONFIRMED'?AppColors.success:status=='PENDING'?AppColors.warning:status=='COMPLETED'?AppColors.primary:AppColors.error;

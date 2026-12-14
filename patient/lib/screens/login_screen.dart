@@ -20,7 +20,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override Widget build(BuildContext context){
     return Scaffold(body: SafeArea(child: SingleChildScrollView(padding: const EdgeInsets.all(20), child: Column(children:[
       const SizedBox(height:10),
-      const BrandHeader(title:'Welcome to Homigo', subtitle:'Book verified healthcare professionals at home. Sign in with WhatsApp OTP.', image:'../shared/assets/images/family-care.jpg'),
+      const BrandHeader(title:'Welcome to Homigo', subtitle:'Book verified healthcare professionals at home. Sign in with WhatsApp OTP.', image:'assets/images/family-care.jpg'),
       const SizedBox(height:22),
       AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children:[
         Text('WhatsApp number', style: Theme.of(context).textTheme.titleMedium),

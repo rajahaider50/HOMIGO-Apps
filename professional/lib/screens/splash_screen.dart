@@ -34,7 +34,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
           final t = Curves.easeOutCubic.transform(_c.value);
           return Opacity(opacity: t, child: Transform.translate(offset: Offset(0, (1-t)*20), child: Column(mainAxisSize: MainAxisSize.min, children: [
             Container(padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(32), boxShadow: [BoxShadow(color: AppColors.primary.withOpacity(.08), blurRadius: 40, offset: const Offset(0, 16))]),
-              child: Image.asset('../shared/assets/brand/logo-stacked-transparent.png', width: 130, height: 130)),
+              child: Image.asset('assets/brand/logo-stacked-transparent.png', width: 130, height: 130)),
             const SizedBox(height: 24),
             const Text('HOMIGO', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: AppColors.primary, letterSpacing: 1.2)),
             const SizedBox(height: 6),

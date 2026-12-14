@@ -68,7 +68,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Complete your profile')),
       body: SafeArea(child: Form(key: _form, child: ListView(padding: const EdgeInsets.all(20), children: [
-        const BrandHeader(title: 'Set up your professional profile', subtitle: 'Real profile details help admin verify you and patients trust you.', image: '../shared/assets/images/doctor-consult.jpg'),
+        const BrandHeader(title: 'Set up your professional profile', subtitle: 'Real profile details help admin verify you and patients trust you.', image: 'assets/images/doctor-consult.jpg'),
         const SizedBox(height: 18),
         AppCard(child: Column(children: [
           TextFormField(controller: _name, decoration: fieldDeco('Full name', icon: Icons.person_rounded), validator: (v)=>v==null||v.trim().length<3?'Enter your full name':null),

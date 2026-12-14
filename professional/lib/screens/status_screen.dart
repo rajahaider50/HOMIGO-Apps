@@ -20,7 +20,7 @@ class StatusScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(child: Padding(padding: const EdgeInsets.all(20), child: Column(children: [
         const SizedBox(height: 10),
-        const BrandHeader(title: 'Professional status', subtitle: 'Real admin approval controls whether you appear to patients.', image: '../shared/assets/images/doctor-female.jpg'),
+        const BrandHeader(title: 'Professional status', subtitle: 'Real admin approval controls whether you appear to patients.', image: 'assets/images/doctor-female.jpg'),
         const SizedBox(height: 20),
         AppCard(child: Column(children: [
           Container(width: 72, height: 72, decoration: BoxDecoration(color: cfg.tint, shape: BoxShape.circle), child: Icon(cfg.icon, color: cfg.color, size: 36)),

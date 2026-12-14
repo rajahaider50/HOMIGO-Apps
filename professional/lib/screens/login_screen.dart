@@ -39,7 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       body: SafeArea(child: SingleChildScrollView(padding: const EdgeInsets.all(20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const SizedBox(height: 10),
-        const BrandHeader(title: 'Professional login', subtitle: 'Sign in with your WhatsApp number. We will send a real 6-digit OTP.', image: '../shared/assets/images/doctor-hero.jpg'),
+        const BrandHeader(title: 'Professional login', subtitle: 'Sign in with your WhatsApp number. We will send a real 6-digit OTP.', image: 'assets/images/doctor-hero.jpg'),
         const SizedBox(height: 22),
         AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('WhatsApp number', style: Theme.of(context).textTheme.titleMedium),

@@ -18,7 +18,7 @@ class BrandHeader extends StatelessWidget {
       ),
       child: Row(children: [
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Image.asset('../shared/assets/brand/logo-horizontal-transparent.png', height: 34, errorBuilder: (_, __, ___) => const SizedBox()),
+          Image.asset('assets/brand/logo-horizontal-transparent.png', height: 34, errorBuilder: (_, __, ___) => const SizedBox()),
           const SizedBox(height: 16),
           Text(title, style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w800, height: 1.1)),
           const SizedBox(height: 8),

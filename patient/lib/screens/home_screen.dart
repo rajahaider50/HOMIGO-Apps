@@ -15,17 +15,17 @@ class HomeScreen extends StatelessWidget {
         stream: session.profileStream(),
         builder: (context, snap) {
           final name = (snap.data?.data()?['fullName'] ?? 'there').toString();
-          return BrandHeader(title: 'Assalam-o-Alaikum, $name', subtitle: 'Find verified healthcare professionals and book care at home.', image: '../shared/assets/images/doctor-female.jpg');
+          return BrandHeader(title: 'Assalam-o-Alaikum, $name', subtitle: 'Find verified healthcare professionals and book care at home.', image: 'assets/images/doctor-female.jpg');
         },
       ),
       const SizedBox(height: 18),
       Text('Services', style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: 10),
       GridView.count(crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.25, children: [
-        _service(context, 'Doctors', Icons.medical_information_rounded, 'Doctor', '../shared/assets/images/doctor-consult.jpg'),
-        _service(context, 'Nurses', Icons.health_and_safety_rounded, 'Nurse', '../shared/assets/images/nurse-care.jpg'),
-        _service(context, 'Physio', Icons.accessibility_new_rounded, 'Physiotherapist', '../shared/assets/images/physio.jpg'),
-        _service(context, 'Home Care', Icons.home_rounded, 'Home Care Assistant', '../shared/assets/images/home-visit.jpg'),
+        _service(context, 'Doctors', Icons.medical_information_rounded, 'Doctor', 'assets/images/doctor-consult.jpg'),
+        _service(context, 'Nurses', Icons.health_and_safety_rounded, 'Nurse', 'assets/images/nurse-care.jpg'),
+        _service(context, 'Physio', Icons.accessibility_new_rounded, 'Physiotherapist', 'assets/images/physio.jpg'),
+        _service(context, 'Home Care', Icons.home_rounded, 'Home Care Assistant', 'assets/images/home-visit.jpg'),
       ]),
       const SizedBox(height: 20),
       Row(children:[Expanded(child: Text('Top professionals', style: Theme.of(context).textTheme.titleLarge)), TextButton(onPressed: ()=>Navigator.of(context).push(MaterialPageRoute(builder: (_)=>const ProfessionalsScreen(showBack:true))), child: const Text('See all'))]),
@@ -34,7 +34,7 @@ class HomeScreen extends StatelessWidget {
         stream: FirebaseFirestore.instance.collection('professionals').where('status', isEqualTo: 'APPROVED').limit(10).snapshots(),
         builder: (context, snap) {
           final docs = snap.data?.docs ?? [];
-          if (docs.isEmpty) return const AppCard(child: EmptyState(title: 'No professionals yet', body: 'Approved professionals will appear here automatically.', image: '../shared/assets/images/doctor-male.jpg'));
+          if (docs.isEmpty) return const AppCard(child: EmptyState(title: 'No professionals yet', body: 'Approved professionals will appear here automatically.', image: 'assets/images/doctor-male.jpg'));
           return Column(children: docs.take(3).map((d) => _proCard(context, d.data(), d.id)).toList());
         },
       ),
@@ -53,7 +53,7 @@ class HomeScreen extends StatelessWidget {
     final spec = (m['specialty'] ?? m['profession'] ?? '').toString();
     final city = (m['city'] ?? '').toString();
     return Padding(padding: const EdgeInsets.only(bottom: 10), child: AppCard(onTap: ()=>Navigator.of(context).push(MaterialPageRoute(builder: (_)=>ProfessionalDetailScreen(proId: id, data: m))), child: Row(children:[
-      ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.asset('../shared/assets/images/doctor-male.jpg', width: 72, height: 72, fit: BoxFit.cover)),
+      ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.asset('assets/images/doctor-male.jpg', width: 72, height: 72, fit: BoxFit.cover)),
       const SizedBox(width: 12),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children:[
         Text(name, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.ink, fontSize: 16)),

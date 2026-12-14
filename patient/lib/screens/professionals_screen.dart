@@ -51,7 +51,7 @@ class _ProfessionalsScreenState extends State<ProfessionalsScreen> {
               if (_city!='All' && city!=_city) return false;
               return true;
             }).toList();
-            if (docs.isEmpty) return const AppCard(child: EmptyState(title: 'No professionals found', body: 'Try changing filters. Only admin-approved professionals appear here.', image: '../shared/assets/images/doctor-consult.jpg'));
+            if (docs.isEmpty) return const AppCard(child: EmptyState(title: 'No professionals found', body: 'Try changing filters. Only admin-approved professionals appear here.', image: 'assets/images/doctor-consult.jpg'));
             return Column(children: docs.map((d)=>HomeScreen._proCard(context, d.data(), d.id)).toList());
           },
         ),

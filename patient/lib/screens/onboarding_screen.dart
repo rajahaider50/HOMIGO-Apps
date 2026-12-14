@@ -12,9 +12,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final _pc = PageController();
   int _i = 0;
   final _pages = const [
-    ('Find Verified Professionals', 'Doctors, nurses, physiotherapists and care providers — verified by Homigo admin.', '../shared/assets/images/doctor-hero.jpg'),
-    ('Book in Minutes', 'Choose a service, pick a time slot, and book care at home with confidence.', '../shared/assets/images/home-visit.jpg'),
-    ('Safe & Trusted Care', 'Real profiles, real bookings, and clear appointment status updates.', '../shared/assets/images/family-care.jpg'),
+    ('Find Verified Professionals', 'Doctors, nurses, physiotherapists and care providers — verified by Homigo admin.', 'assets/images/doctor-hero.jpg'),
+    ('Book in Minutes', 'Choose a service, pick a time slot, and book care at home with confidence.', 'assets/images/home-visit.jpg'),
+    ('Safe & Trusted Care', 'Real profiles, real bookings, and clear appointment status updates.', 'assets/images/family-care.jpg'),
   ];
 
   Future<void> _finish() async {

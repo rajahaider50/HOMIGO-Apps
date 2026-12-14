@@ -1,4 +1,4 @@
-package pk.homigocare.patient
+package pk.homigocare.homigo_patient
 
 import android.content.Intent
 import android.net.Uri

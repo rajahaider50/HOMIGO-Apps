@@ -1,4 +1,4 @@
-package pk.homigocare.professional
+package pk.homigocare.homigo_professional
 
 import android.content.Intent
 import android.net.Uri
