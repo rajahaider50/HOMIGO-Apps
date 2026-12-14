@@ -10,31 +10,49 @@ class SessionService {
   Stream<User?> authChanges() => _auth.authStateChanges();
   User? get user => _auth.currentUser;
 
-  Future<void> sendOtp(String phone) => OtpService.send(phone: phone, role: AppConfig.role);
+  Future<Map<String, dynamic>> sendOtp(String phone) => OtpService.send(phone: phone, role: AppConfig.role);
 
   Future<Map<String, dynamic>> verifyOtp(String phone, String otp) async {
     final res = await OtpService.verify(phone: phone, otp: otp, role: AppConfig.role);
     final token = res['customToken']?.toString();
     if (token == null || token.isEmpty) throw Exception('OTP verified but sign-in token missing.');
     final cred = await _auth.signInWithCustomToken(token);
-    await _ensureProfile(cred.user!, phone);
+    await _ensureProfile(cred.user!, phone: phone);
     return res;
   }
 
-  Future<void> _ensureProfile(User user, String phone) async {
+  Future<UserCredential> emailSignUp(String email, String password) async {
+    final cred = await _auth.createUserWithEmailAndPassword(email: email.trim(), password: password);
+    await _ensureProfile(cred.user!, email: email.trim());
+    return cred;
+  }
+
+  Future<UserCredential> emailSignIn(String email, String password) async {
+    final cred = await _auth.signInWithEmailAndPassword(email: email.trim(), password: password);
+    await _ensureProfile(cred.user!, email: email.trim());
+    return cred;
+  }
+
+  Future<void> sendPasswordReset(String email) => _auth.sendPasswordResetEmail(email: email.trim());
+
+  Future<void> _ensureProfile(User user, {String? phone, String? email}) async {
     final ref = _db.collection('patients').doc(user.uid);
     final snap = await ref.get();
-    if (snap.exists) return;
-    await ref.set({
+    final base = {
       'id': user.uid,
-      'phone': phone,
+      'phone': phone ?? user.phoneNumber ?? snap.data()?['phone'],
+      'email': email ?? user.email ?? snap.data()?['email'],
       'status': 'ACTIVE',
       'role': 'patient',
-      'createdAt': FieldValue.serverTimestamp(),
       'updatedAt': FieldValue.serverTimestamp(),
-      'profileComplete': false,
-      'languagePref': 'en',
-    }, SetOptions(merge: true));
+      'profileComplete': snap.data()?['profileComplete'] ?? false,
+      'languagePref': snap.data()?['languagePref'] ?? 'en',
+    };
+    if (!snap.exists) {
+      await ref.set({...base, 'createdAt': FieldValue.serverTimestamp()});
+    } else {
+      await ref.set(base, SetOptions(merge: true));
+    }
   }
 
   Stream<DocumentSnapshot<Map<String, dynamic>>> profileStream() {
