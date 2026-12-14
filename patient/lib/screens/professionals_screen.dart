@@ -4,6 +4,7 @@ import '../core/constants.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ui.dart';
 import 'home_screen.dart';
+import 'professional_detail_screen.dart';
 
 class ProfessionalsScreen extends StatefulWidget {
   final String? initialProfession;
@@ -52,7 +53,18 @@ class _ProfessionalsScreenState extends State<ProfessionalsScreen> {
               return true;
             }).toList();
             if (docs.isEmpty) return const AppCard(child: EmptyState(title: 'No professionals found', body: 'Try changing filters. Only admin-approved professionals appear here.', image: 'assets/images/doctor-consult.jpg'));
-            return Column(children: docs.map((d)=>HomeScreen._proCard(context, d.data(), d.id)).toList());
+            return Column(children: docs.map((d){
+              final m=d.data();
+              return Padding(padding: const EdgeInsets.only(bottom: 10), child: AppCard(onTap: ()=>Navigator.of(context).push(MaterialPageRoute(builder: (_)=>ProfessionalDetailScreen(proId: d.id, data: m))), child: Row(children:[
+                ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.asset('assets/images/doctor-male.jpg', width: 72, height: 72, fit: BoxFit.cover)),
+                const SizedBox(width: 12),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children:[
+                  Text((m['fullName'] ?? 'Professional').toString(), style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.ink, fontSize: 16)),
+                  const SizedBox(height: 4), Text((m['specialty'] ?? m['profession'] ?? '').toString()), const SizedBox(height: 4), Text((m['city'] ?? '').toString(), style: const TextStyle(fontSize: 12)),
+                ])),
+                const Icon(Icons.chevron_right_rounded, color: AppColors.slate),
+              ])));
+            }).toList());
           },
         ),
       ])),

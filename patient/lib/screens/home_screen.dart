@@ -4,6 +4,7 @@ import '../services/session.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ui.dart';
 import 'professionals_screen.dart';
+import 'professional_detail_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
